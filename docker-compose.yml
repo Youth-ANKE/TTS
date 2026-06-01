@@ -1,0 +1,12 @@
+services:
+  mimo-audiobook:
+    build: .
+    ports:
+      - "7860:7860"
+    volumes:
+      - ./books:/app/books
+      - ./output:/app/output
+      - ./voices:/app/voices
+    environment:
+      - MIMO_API_KEY=${MIMO_API_KEY}
+    restart: unless-stopped
