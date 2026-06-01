@@ -36,16 +36,16 @@ class EnhancedWebUI:
         analysis = self.style_gen.analyze_text(text)
         return (
             "\n".join([
-                f"🎭 基础情绪: {analysis['basic_emotion']",
-                f"💭 复杂情绪: {analysis['complex_emotion']",
-                f"🌍 方言: {analysis['dialect']",
-                f"🎤 音色类型: {analysis['voice_type']",
+                f"🎭 基础情绪: {analysis['basic_emotion']}",
+                f"💭 复杂情绪: {analysis['complex_emotion']}",
+                f"🌍 方言: {analysis['dialect']}",
+                f"🎤 音色类型: {analysis['voice_type']}",
                 f"🎶 音效: {', '.join(analysis['audio_effects'])}",
                 "",
-                f"🎯 推荐标签: {' '.join([f'({t})' for t in analysis['suggested_tags'])}"
+                f"🎯 推荐标签: {' '.join([f'({t})' for t in analysis['suggested_tags']])}"
             ]),
             self.style_gen.generate_style_instruction(text),
-            "\n".join([f"({t})" for t in analysis['suggested_tags']}) + text
+            "\n".join([f"({t})" for t in analysis['suggested_tags']]) + text
         )
 
     def polish_text(self, text: str) -> str:
@@ -155,6 +155,7 @@ def create_web_ui():
                             type="password",
                             placeholder="输入你的API密钥",
                             value=os.environ.get("MIMO_API_KEY", "")
+                        )
                         project_dir_input = gr.Textbox(
                             label="项目目录",
                             value="."

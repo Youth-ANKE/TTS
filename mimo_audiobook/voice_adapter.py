@@ -209,10 +209,10 @@ class TextPolisher:
         replacements = {
             '"': '"',
             '"': '"',
-            ''': ''',
-            ''': ''',
-            '「': '"',
-            '」': '"',
+            '\u201c': '\u2018',
+            '\u201d': '\u2019',
+            '\u300c': '"',
+            '\u300d': '"',
         }
         for old, new in replacements.items():
             text = text.replace(old, new)
